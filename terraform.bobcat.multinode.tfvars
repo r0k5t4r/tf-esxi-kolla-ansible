@@ -1,4 +1,4 @@
-# This will deploy OpenStack Antelope (2023.1) Release all-in-one node
+# This will deploy OpenStack Antelope (2023.2) Release all-in-one node
 
 esxi_env = {
   # **** Adjust this to match your environment *****
@@ -51,12 +51,14 @@ deploy_env = {
   deploy_local_registry = true
   # Pull and push images to a local docker registry. Will be always be done if deploy_local_registry = true.
   pull_local_registry = true
+  # Pull and push Magnum images to a local docker registry.
+  pull_magnum_local_registry = false
 }
 
 openstack_env = {
-  # Tested with OpenStack Release Antelope (2023.1)
+  # Tested with OpenStack Release Antelope (2023.2)
   # Make sure to also adjust kolla_base_distro = rocky when using Zed or newer!
-  release = "2023.1"
+  release = "2023.2"
   # If you have enough resources you can deploy on multiple nodes, if not use all-in-one
   deployment = "multinode"
   # We create virtual networks (portgroups) on the ESXi host for the various OpenStack networks.
@@ -100,7 +102,10 @@ openstack_env = {
   docker_registry_magnum = "192.168.2.140:4000"
   nfs_uid = "42407"
   EXT_NET = "public1"
-  om_enable_rabbitmq_high_availability = "true"
+  # You can now enable the usage of quorum queues in RabbitMQ for all services by setting the variable om_enable_rabbitmq_quorum_queues to true. 
+  # Notice that you can’t use quorum queues and high availability at the same time. This is caught by a precheck. 
+  # This feature is enabled by default to improve reliability of the messaging queues.
+  om_enable_rabbitmq_high_availability = "false"
 }
  
 # You can leave below as is. Adjust only if you know what you are doing. :)
